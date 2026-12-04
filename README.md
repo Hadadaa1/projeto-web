@@ -72,6 +72,7 @@ Campos derivados como subtotal (`preco * quantidade`), status do estoque e total
 
 ## Autor
 **Lucas Gabriel Hadada**
+
 **João Vitor da Silva Rodrigues**
   
 Curso Superior de Tecnologia em Análise e Desenvolvimento de Sistemas — IFPR Campus Cascavel  
