@@ -1,0 +1,389 @@
+/* ==========================================================================
+   1. Variáveis e Reset Base
+   ========================================================================== */
+:root {
+  --cor-fundo: #f4f6f9;
+  --cor-superficie: #ffffff;
+  --cor-texto: #1e293b;
+  --cor-texto-suave: #64748b;
+  --cor-borda: #cbd5e1;
+
+  --cor-primaria: #2563eb;
+  --cor-primaria-hover: #1d4ed8;
+  --cor-secundaria: #64748b;
+  --cor-secundaria-hover: #475569;
+
+  --cor-editar: #d97706;
+  --cor-editar-hover: #b45309;
+  --cor-excluir: #dc2626;
+  --cor-excluir-hover: #b91c1c;
+
+  --cor-sucesso-bg: #dcfce7;
+  --cor-sucesso-texto: #166534;
+  --cor-alerta-bg: #fef3c7;
+  --cor-alerta-texto: #92400e;
+  --cor-perigo-bg: #fee2e2;
+  --cor-perigo-texto: #991b1b;
+
+  --raio: 8px;
+  --sombra: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   2. Cabeçalho e Rodapé
+   ========================================================================== */
+.cabecalho {
+  background-color: #0f172a;
+  color: #ffffff;
+  padding: 1.75rem 0;
+  margin-bottom: 1.75rem;
+}
+
+.cabecalho h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.cabecalho p {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  margin-top: 0.25rem;
+}
+
+main.container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-bottom: 2.5rem;
+}
+
+.rodape {
+  background-color: var(--cor-superficie);
+  border-top: 1px solid var(--cor-borda);
+  color: var(--cor-texto-suave);
+  text-align: center;
+  padding: 1rem 0;
+  font-size: 0.875rem;
+  margin-top: auto;
+}
+
+/* ==========================================================================
+   3. Painel de Resumo (CSS Grid)
+   ========================================================================== */
+.resumo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+}
+
+.card-resumo {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 1.15rem 1.25rem;
+  box-shadow: var(--sombra);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.card-label {
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: var(--cor-texto-suave);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.card-valor {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--cor-texto);
+}
+
+/* ==========================================================================
+   4. Painéis e Formulário (CSS Grid + Feedback de Edição)
+   ========================================================================== */
+.painel-formulario,
+.painel-listagem {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 1.5rem;
+  box-shadow: var(--sombra);
+}
+
+.painel-formulario.modo-edicao {
+  border-color: var(--cor-editar);
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+}
+
+.painel-formulario h2,
+.painel-listagem h2 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+#form-produto {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.campo label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.campo input,
+.campo select,
+.filtros input,
+.filtros select {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--cor-texto);
+  background-color: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.campo input:focus,
+.campo select:focus,
+.filtros input:focus,
+.filtros select:focus {
+  outline: none;
+  border-color: var(--cor-primaria);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.acoes-formulario {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 0.25rem;
+}
+
+/* ==========================================================================
+   5. Botões e Estados de Interação (:hover / :active)
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  color: #ffffff;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primario {
+  background-color: var(--cor-primaria);
+}
+
+.btn-primario:hover {
+  background-color: var(--cor-primaria-hover);
+}
+
+.btn-secundario {
+  background-color: var(--cor-secundaria);
+}
+
+.btn-secundario:hover {
+  background-color: var(--cor-secundaria-hover);
+}
+
+.btn-acao {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.82rem;
+}
+
+.btn-editar {
+  background-color: var(--cor-editar);
+}
+
+.btn-editar:hover {
+  background-color: var(--cor-editar-hover);
+}
+
+.btn-excluir {
+  background-color: var(--cor-excluir);
+}
+
+.btn-excluir:hover {
+  background-color: var(--cor-excluir-hover);
+}
+
+/* ==========================================================================
+   6. Listagem, Filtros, Tabela e Badges de Status
+   ========================================================================== */
+.listagem-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.listagem-topo h2 {
+  margin-bottom: 0;
+}
+
+.filtros {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.filtros input {
+  min-width: 220px;
+}
+
+.filtros select {
+  min-width: 190px;
+}
+
+.tabela-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+}
+
+thead {
+  background-color: #f8fafc;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.85rem 0.75rem;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 0.92rem;
+}
+
+th {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--cor-texto-suave);
+}
+
+tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.acoes-tabela {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge-normal {
+  background-color: var(--cor-sucesso-bg);
+  color: var(--cor-sucesso-texto);
+}
+
+.badge-baixo {
+  background-color: var(--cor-alerta-bg);
+  color: var(--cor-alerta-texto);
+}
+
+.badge-esgotado {
+  background-color: var(--cor-perigo-bg);
+  color: var(--cor-perigo-texto);
+}
+
+.estado-vazio {
+  text-align: center;
+  color: var(--cor-texto-suave);
+  padding: 2rem 1rem 1rem;
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   7. Responsividade (Telas menores)
+   ========================================================================== */
+@media (max-width: 640px) {
+  .cabecalho {
+    padding: 1.25rem 0;
+  }
+
+  .painel-formulario,
+  .painel-listagem {
+    padding: 1rem;
+  }
+
+  .filtros,
+  .filtros input,
+  .filtros select,
+  .acoes-formulario .btn {
+    width: 100%;
+  }
+}
