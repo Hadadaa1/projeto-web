@@ -18,7 +18,6 @@
 
   <main class="container">
 
-    <!-- 1. Painel de Resumo (alimentado via .reduce() e API de cotação) -->
     <section class="resumo" aria-label="Resumo do estoque">
       <article class="card-resumo">
         <span class="card-label">Produtos Cadastrados</span>
@@ -41,7 +40,6 @@
       </article>
     </section>
 
-    <!-- 2. Formulário de Cadastro e Edição (Create / Update) -->
     <section class="painel-formulario" aria-labelledby="titulo-formulario">
       <h2 id="titulo-formulario">Cadastrar Novo Produto</h2>
 
@@ -108,7 +106,6 @@
       </form>
     </section>
 
-    <!-- 3. Listagem e Filtros (Read / Delete) -->
     <section class="painel-listagem" aria-labelledby="titulo-listagem">
       <div class="listagem-topo">
         <h2 id="titulo-listagem">Produtos em Estoque</h2>
@@ -146,7 +143,6 @@
             </tr>
           </thead>
           <tbody id="lista-produtos">
-            <!-- Linhas geradas dinamicamente via JavaScript -->
           </tbody>
         </table>
       </div>

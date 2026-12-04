@@ -1,6 +1,3 @@
-// ==========================================================================
-// 1. Constantes, Estado em Memória e Referências do DOM
-// ==========================================================================
 const CHAVE_STORAGE = "estoque_produtos";
 const URL_COTACAO_USD = "https://economia.awesomeapi.com.br/json/last/USD-BRL";
 
@@ -8,13 +5,11 @@ let produtos = [];
 let idEmEdicao = null;
 let cotacaoDolar = null;
 
-// Painel de resumo
 const elResumoProdutos = document.querySelector("#resumo-produtos");
 const elResumoUnidades = document.querySelector("#resumo-unidades");
 const elResumoValorBrl = document.querySelector("#resumo-valor-brl");
 const elResumoValorUsd = document.querySelector("#resumo-valor-usd");
 
-// Formulário
 const painelFormulario = document.querySelector(".painel-formulario");
 const tituloFormulario = document.querySelector("#titulo-formulario");
 const formProduto = document.querySelector("#form-produto");
@@ -25,15 +20,11 @@ const inputQuantidade = document.querySelector("#quantidade");
 const btnSalvar = document.querySelector("#btn-salvar");
 const btnCancelar = document.querySelector("#btn-cancelar");
 
-// Listagem e filtros
 const inputBusca = document.querySelector("#filtro-busca");
 const selectFiltroCategoria = document.querySelector("#filtro-categoria");
 const tbodyLista = document.querySelector("#lista-produtos");
 const elMensagemVazia = document.querySelector("#mensagem-vazia");
 
-// ==========================================================================
-// 2. Formatadores e Regras de Negócio Auxiliares
-// ==========================================================================
 const formatadorBRL = new Intl.NumberFormat("pt-BR", {
   style: "currency",
   currency: "BRL",
@@ -54,9 +45,7 @@ function obterStatusEstoque(quantidade) {
   return { texto: "Normal", classe: "badge-normal" };
 }
 
-// ==========================================================================
-// 3. Persistência no LocalStorage
-// ==========================================================================
+
 function salvarNoStorage() {
   localStorage.setItem(CHAVE_STORAGE, JSON.stringify(produtos));
 }
@@ -74,9 +63,6 @@ function carregarDoStorage() {
   }
 }
 
-// ==========================================================================
-// 4. Consumo de API Pública (Bônus via fetch)
-// ==========================================================================
 async function buscarCotacaoDolar() {
   try {
     const resposta = await fetch(URL_COTACAO_USD);
@@ -97,9 +83,7 @@ async function buscarCotacaoDolar() {
   }
 }
 
-// ==========================================================================
-// 5. Operações do CRUD
-// ==========================================================================
+
 function criarProduto(dadosProduto) {
   const novoProduto = {
     id: Date.now(),
@@ -164,9 +148,7 @@ function cancelarEdicao() {
   painelFormulario.classList.remove("modo-edicao");
 }
 
-// ==========================================================================
-// 6. Filtros, Resumo (.reduce) e Renderização no DOM (Read)
-// ==========================================================================
+
 function obterProdutosFiltrados() {
   const termoBusca = inputBusca.value.trim().toLowerCase();
   const categoriaSelecionada = selectFiltroCategoria.value;
@@ -220,7 +202,6 @@ function criarLinhaProduto(produto) {
   tr.appendChild(criarCelulaTexto(String(produto.quantidade)));
   tr.appendChild(criarCelulaTexto(formatadorBRL.format(subtotal)));
 
-  // Célula do badge de status
   const tdStatus = document.createElement("td");
   const badge = document.createElement("span");
   badge.classList.add("badge", status.classe);
@@ -228,7 +209,6 @@ function criarLinhaProduto(produto) {
   tdStatus.appendChild(badge);
   tr.appendChild(tdStatus);
 
-  // Célula de ações (Editar / Excluir)
   const tdAcoes = document.createElement("td");
   const grupoAcoes = document.createElement("div");
   grupoAcoes.classList.add("acoes-tabela");
@@ -263,7 +243,6 @@ function renderizar() {
     tbodyLista.appendChild(linha);
   });
 
-  // Controle da mensagem de estado vazio
   if (produtos.length === 0) {
     elMensagemVazia.textContent =
       "Nenhum produto cadastrado. Utilize o formulário acima para começar.";
@@ -279,9 +258,7 @@ function renderizar() {
   atualizarResumo();
 }
 
-// ==========================================================================
-// 7. Eventos e Inicialização
-// ==========================================================================
+
 formProduto.addEventListener("submit", (event) => {
   event.preventDefault();
 
